@@ -15,7 +15,7 @@ group = "app.roveridev"
 patches {
     about {
         name = "Roveridev Patches"
-        description = "Patches by roveridev, for use with Morphe"
+        description = "Ad and tracking removal, dark mode and interface tweaks for Android apps"
         source = "https://github.com/GabrielCR99/roveridev-morphe-patches"
         author = "roveridev"
         contact = "https://github.com/GabrielCR99/roveridev-morphe-patches/issues"
