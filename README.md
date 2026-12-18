@@ -2,6 +2,14 @@
 
 Patches for Shopee (`com.shopee.br`), for use with [Morphe](https://morphe.software), by roveridev.
 
+### How to use these patches
+
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/GabrielCR99/shopee-morphe-patches
+
+<a href="https://morphe.software/add-source?github=GabrielCR99/shopee-morphe-patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
+
 ## 🩹 Patches
 
 <!-- PATCHES_START -->

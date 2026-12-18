@@ -16,10 +16,10 @@ patches {
     about {
         name = "Shopee Patches"
         description = "Patches for Shopee, for use with Morphe"
-        source = "na"
+        source = "https://github.com/GabrielCR99/shopee-morphe-patches"
         author = "roveridev"
-        contact = "na"
-        website = "na"
+        contact = "https://github.com/GabrielCR99/shopee-morphe-patches/issues"
+        website = "https://github.com/GabrielCR99/shopee-morphe-patches"
         license = "GPLv3"
     }
 }
