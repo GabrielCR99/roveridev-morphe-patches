@@ -14,12 +14,12 @@ group = "app.roveridev"
 
 patches {
     about {
-        name = "Shopee Patches"
-        description = "Patches for Shopee, for use with Morphe"
-        source = "https://github.com/GabrielCR99/shopee-morphe-patches"
+        name = "Roveridev Patches"
+        description = "Patches by roveridev, for use with Morphe"
+        source = "https://github.com/GabrielCR99/roveridev-morphe-patches"
         author = "roveridev"
-        contact = "https://github.com/GabrielCR99/shopee-morphe-patches/issues"
-        website = "https://github.com/GabrielCR99/shopee-morphe-patches"
+        contact = "https://github.com/GabrielCR99/roveridev-morphe-patches/issues"
+        website = "https://github.com/GabrielCR99/roveridev-morphe-patches"
         license = "GPLv3"
     }
 }

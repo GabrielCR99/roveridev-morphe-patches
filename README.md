@@ -1,12 +1,12 @@
-# Shopee Patches
+# Roveridev Patches
 
-Patches for Shopee (`com.shopee.br`), for use with [Morphe](https://morphe.software), by roveridev.
+Patches by roveridev, for use with [Morphe](https://morphe.software).
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/GabrielCR99/shopee-morphe-patches
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/GabrielCR99/roveridev-morphe-patches
 
-<a href="https://morphe.software/add-source?github=GabrielCR99/shopee-morphe-patches">
+<a href="https://morphe.software/add-source?github=GabrielCR99/roveridev-morphe-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -20,8 +20,8 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | 1 | [**Shopee**](PATCHES.md#shopee-comshopeebr) | 8 | `3.85.37` | [`com.shopee.br`](https://play.google.com/store/apps/details?id=com.shopee.br) |
 <!-- PATCHES_END -->
 
-Supported version: Shopee 3.85.37. Patch the original APK from the Play Store: the patches check
-that it carries Shopee's own signature.
+**Shopee:** patch the original APK from the Play Store. The patches check that it carries
+Shopee's own signature.
 
 ## 🛠️ Building
 
@@ -35,5 +35,5 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-Shopee Patches are licensed under the [GNU General Public License v3.0](LICENSE).
+Roveridev Patches are licensed under the [GNU General Public License v3.0](LICENSE).
 Built from the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template); see [NOTICE](NOTICE).

@@ -1,4 +1,4 @@
-rootProject.name = "shopee-morphe-patches"
+rootProject.name = "roveridev-morphe-patches"
 
 pluginManagement {
     repositories {
