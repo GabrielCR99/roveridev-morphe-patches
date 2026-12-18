@@ -13,26 +13,11 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/GabrielCR99/shopee-morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**8 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END
-     comment blocks entirely. -->
-
-| Patch | What it does |
-|---|---|
-| Spoof signature | Reports Shopee's original signing certificate to the app and its libraries, so their integrity checks see a stock install. |
-| GmsCore support | Lets the patched app use Google sign-in and other Google services through GmsCore. |
-| Reject cookies | Rejects all optional cookies (analytics and advertising) every time the app starts. |
-| Disable analytics | Stops usage tracking by Shopee's own trackers, AppsFlyer, Firebase Analytics and Facebook App Events. |
-| Remove sponsored items | Removes paid placements from search results, the Home feed, search suggestions and recommendations. |
-| Remove promotional popups | Stops the campaign popup over Home and hides the promotional banner strip. |
-| Floating navigation bar | Shows the bottom tabs in a floating Material 3 bar of frosted glass. |
-| Dark mode | Follows the phone's dark mode, and keeps dark icons visible. |
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Shopee**](PATCHES.md#shopee-comshopeebr) | 8 | `3.85.37` | [`com.shopee.br`](https://play.google.com/store/apps/details?id=com.shopee.br) |
 <!-- PATCHES_END -->
 
 Supported version: Shopee 3.85.37. Patch the original APK from the Play Store: the patches check
