@@ -1,7 +1,8 @@
 {
-  "created_at": "2026-12-18T13:51:35",
-  "description": "## 1.0.0 (2026-12-18)\n\n### ✨ New Features\n\n* Add Shopee patches ([33694d1](https://github.com/GabrielCR99/shopee-morphe-patches/commit/33694d1c70e2a7a4ee2c6829b6226a77eff4883d))",
-  "download_url": "https://github.com/GabrielCR99/shopee-morphe-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-18T13:55:32",
+  "description": "## [1.0.1](https://github.com/GabrielCR99/shopee-morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-18)",
+  "download_url": "https://github.com/GabrielCR99/shopee-morphe-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.0.1",
+  "public_key": "v0HVnu/U8Xc76fte8pRQ3b48YKvXy1tdWYE5D03H5Ek="
 }
