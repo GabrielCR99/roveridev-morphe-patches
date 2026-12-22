@@ -5,6 +5,7 @@
 package app.roveridev.extension.shopee.navigation;
 
 import android.animation.ValueAnimator;
+import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Canvas;
@@ -30,6 +31,8 @@ import android.view.animation.PathInterpolator;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.roveridev.extension.shopee.settings.PatchSettings;
+
 /**
  * Turns Shopee's bottom tab bar into a floating Material 3 pill of frosted glass: inset from the
  * screen edges, showing the page blurred behind it, with a sliding indicator behind the selected tab.
@@ -50,8 +53,16 @@ public final class FloatingNavigationBar {
     private FloatingNavigationBar() {
     }
 
+    /** Called by the patch at the start of Application.attachBaseContext. */
+    public static void register(Context context) {
+        PatchSettings.register(context, PatchSettings.FLOATING_NAVIGATION_BAR);
+    }
+
     /** Called by the patch at the end of the bottom bar's constructor. */
     public static void apply(View bar) {
+        if (!PatchSettings.isEnabled(PatchSettings.FLOATING_NAVIGATION_BAR)) {
+            return;
+        }
         Glass glass = new Glass(bar);
         glasses.put(bar, glass);
 

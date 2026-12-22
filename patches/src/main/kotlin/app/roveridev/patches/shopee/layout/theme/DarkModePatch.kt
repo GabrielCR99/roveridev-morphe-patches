@@ -11,6 +11,8 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourcePatch
 import app.roveridev.patches.shared.Constants.SHOPEE_BR
+import app.roveridev.patches.shopee.ShopeeAttachBaseContextFingerprint
+import app.roveridev.patches.shopee.misc.settings.patchesMenuPatch
 import app.roveridev.patches.shared.elements
 
 private const val FORCE_DARK_ALLOWED = "android:forceDarkAllowed"
@@ -55,9 +57,18 @@ private val forceDarkPatch = resourcePatch {
 
 /** Force dark leaves images alone, so dark icons drawn as images are inverted by the extension. */
 private val darkIconsPatch = bytecodePatch {
-    extendWith("extensions/shopee.mpe")
+    dependsOn(patchesMenuPatch)
 
     execute {
+        // DarkMode takes the Application to opt screens out, and the base context for its switch.
+        // The parameters are in register order (p0, p1) so the call can use invoke-static/range:
+        // attachBaseContext has more than 16 registers.
+        ShopeeAttachBaseContextFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0, p1 }, Lapp/roveridev/extension/shopee/theme/DarkMode;->" +
+                "register(Landroid/app/Application;Landroid/content/Context;)V",
+        )
+
         DreImageFingerprint.method.addInstruction(
             0,
             "invoke-static { p0, p1 }, Lapp/roveridev/extension/shopee/theme/DarkIcons;->" +

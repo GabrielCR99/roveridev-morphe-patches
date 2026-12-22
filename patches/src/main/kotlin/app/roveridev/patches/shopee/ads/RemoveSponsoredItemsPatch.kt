@@ -4,11 +4,11 @@
  */
 package app.roveridev.patches.shopee.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.roveridev.patches.shared.Constants.SHOPEE_BR
-import app.roveridev.patches.shopee.ShopeeAttachBaseContextFingerprint
 import app.roveridev.patches.shopee.misc.network.networkHookPatch
+import app.roveridev.patches.shopee.misc.settings.patchesMenuPatch
+import app.roveridev.patches.shopee.misc.settings.registerWithPatchesMenu
 
 @Suppress("unused")
 val removeSponsoredItemsPatch = patch(
@@ -18,12 +18,9 @@ val removeSponsoredItemsPatch = patch(
 ) {
     compatibleWith(SHOPEE_BR)
 
-    dependsOn(networkHookPatch)
+    dependsOn(networkHookPatch, patchesMenuPatch)
 
     execute {
-        ShopeeAttachBaseContextFingerprint.method.addInstruction(
-            0,
-            "invoke-static { }, Lapp/roveridev/extension/shopee/ads/SponsoredItems;->register()V",
-        )
+        registerWithPatchesMenu("Lapp/roveridev/extension/shopee/ads/SponsoredItems;")
     }
 }

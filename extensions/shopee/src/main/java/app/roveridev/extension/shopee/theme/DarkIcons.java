@@ -22,6 +22,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import app.roveridev.extension.shopee.settings.PatchSettings;
+
 /**
  * Keeps Shopee's dark icons visible in dark mode. Android's force dark already lightens plain
  * black icons, but leaves alone an icon that mixes dark and light parts, such as a dark box with
@@ -60,7 +62,8 @@ public final class DarkIcons {
     /** Called by the patch at the start of the DRE image view's setImageDrawable. */
     public static void onImage(ImageView view, Drawable drawable) {
         try {
-            if (drawable != null && isNightMode(view) && isDarkIcon(drawable)) {
+            if (drawable != null && PatchSettings.isEnabled(PatchSettings.DARK_MODE)
+                    && isNightMode(view) && isDarkIcon(drawable)) {
                 toInvert.add(view);
             } else {
                 toInvert.remove(view);

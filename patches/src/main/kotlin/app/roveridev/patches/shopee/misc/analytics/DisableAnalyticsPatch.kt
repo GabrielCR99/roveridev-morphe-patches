@@ -10,6 +10,7 @@ import app.morphe.patcher.patch.patch
 import app.roveridev.patches.shared.Constants.SHOPEE_BR
 import app.roveridev.patches.shared.putMetaData
 import app.roveridev.patches.shopee.ShopeeAttachBaseContextFingerprint
+import app.roveridev.patches.shopee.misc.settings.patchesMenuPatch
 import app.roveridev.patches.shopee.misc.network.networkHookPatch
 
 /** The documented manifest switches of the Firebase and Facebook SDKs. */
@@ -30,7 +31,7 @@ val disableAnalyticsPatch = patch(
 ) {
     compatibleWith(SHOPEE_BR)
 
-    dependsOn(networkHookPatch)
+    dependsOn(networkHookPatch, patchesMenuPatch)
 
     execute {
         document("AndroidManifest.xml").use { manifest ->

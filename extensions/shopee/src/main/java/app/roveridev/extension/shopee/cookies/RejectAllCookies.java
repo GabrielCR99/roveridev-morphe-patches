@@ -4,9 +4,12 @@
  */
 package app.roveridev.extension.shopee.cookies;
 
+import android.content.Context;
 import android.util.Log;
 
 import java.util.concurrent.atomic.AtomicBoolean;
+
+import app.roveridev.extension.shopee.settings.PatchSettings;
 
 @SuppressWarnings("unused")
 public final class RejectAllCookies {
@@ -22,13 +25,18 @@ public final class RejectAllCookies {
     private RejectAllCookies() {
     }
 
+    /** Called by the patch at the start of Application.attachBaseContext. */
+    public static void register(Context context) {
+        PatchSettings.register(context, PatchSettings.COOKIES);
+    }
+
     /**
      * Called by the patch at the end of Shopee's cookie preferences loader, which runs on the
      * main thread during launch. The request is a network call, so it runs on its own thread,
      * once per process.
      */
     public static void onCookiePrefsLoaded() {
-        if (!requested.compareAndSet(false, true)) {
+        if (!PatchSettings.isEnabled(PatchSettings.COOKIES) || !requested.compareAndSet(false, true)) {
             return;
         }
         Thread thread = new Thread(RejectAllCookies::run, TAG);

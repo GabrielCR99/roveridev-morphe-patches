@@ -4,6 +4,7 @@
  */
 package app.roveridev.extension.shopee.popups;
 
+import android.content.Context;
 import android.util.Log;
 
 import org.json.JSONArray;
@@ -11,6 +12,7 @@ import org.json.JSONObject;
 
 import app.roveridev.extension.shopee.network.ResponseFilter;
 import app.roveridev.extension.shopee.network.ShopeeInterceptor;
+import app.roveridev.extension.shopee.settings.PatchSettings;
 
 /**
  * Hides the promotional strip on Home: the wide banner under the shortcuts, sold to brands and
@@ -28,8 +30,15 @@ public final class PromotionalBanners implements ResponseFilter {
     }
 
     /** Called by the patch when the app starts. */
-    public static void register() {
-        ShopeeInterceptor.register(new PromotionalBanners());
+    public static void register(Context context) {
+        if (PatchSettings.register(context, PatchSettings.PROMOTIONAL_POPUPS)) {
+            ShopeeInterceptor.register(new PromotionalBanners());
+        }
+    }
+
+    /** Called by the patch at the start of the method that opens Home's campaign popup. */
+    public static boolean hidePopup() {
+        return PatchSettings.isEnabled(PatchSettings.PROMOTIONAL_POPUPS);
     }
 
     @Override

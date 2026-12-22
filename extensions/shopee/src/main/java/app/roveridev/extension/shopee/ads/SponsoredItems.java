@@ -4,6 +4,7 @@
  */
 package app.roveridev.extension.shopee.ads;
 
+import android.content.Context;
 import android.util.Log;
 
 import org.json.JSONArray;
@@ -15,6 +16,7 @@ import java.util.TreeMap;
 
 import app.roveridev.extension.shopee.network.ResponseFilter;
 import app.roveridev.extension.shopee.network.ShopeeInterceptor;
+import app.roveridev.extension.shopee.settings.PatchSettings;
 
 /**
  * Removes paid placements from Shopee's product lists and banners: search results, the Home feed
@@ -57,8 +59,10 @@ public final class SponsoredItems implements ResponseFilter {
     }
 
     /** Called by the patch when the app starts. */
-    public static void register() {
-        ShopeeInterceptor.register(new SponsoredItems());
+    public static void register(Context context) {
+        if (PatchSettings.register(context, PatchSettings.SPONSORED_ITEMS)) {
+            ShopeeInterceptor.register(new SponsoredItems());
+        }
     }
 
     @Override

@@ -8,6 +8,8 @@ import app.morphe.patcher.patch.patch
 import app.roveridev.patches.shared.Constants.SHOPEE_BR
 import app.roveridev.patches.shared.callBeforeReturnVoid
 import app.roveridev.patches.shared.replaceExtensionStub
+import app.roveridev.patches.shopee.misc.settings.patchesMenuPatch
+import app.roveridev.patches.shopee.misc.settings.registerWithPatchesMenu
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 private const val EXTENSION_CLASS = "Lapp/roveridev/extension/shopee/cookies/RejectAllCookies;"
@@ -21,7 +23,7 @@ val rejectCookiesPatch = patch(
 ) {
     compatibleWith(SHOPEE_BR)
 
-    extendWith("extensions/shopee.mpe")
+    dependsOn(patchesMenuPatch)
 
     execute {
         // Rebuild Shopee's reject-all request inside the extension, from the references
@@ -53,6 +55,7 @@ val rejectCookiesPatch = patch(
 
         // Call the extension once the cookie flags are set. Each return-void is replaced in place,
         // which keeps the branch labels on it, and a new return-void follows the call.
+        registerWithPatchesMenu(EXTENSION_CLASS)
         CookiePrefsLoaderFingerprint.method.callBeforeReturnVoid(
             "invoke-static { }, $EXTENSION_CLASS->onCookiePrefsLoaded()V",
         )

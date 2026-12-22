@@ -8,6 +8,8 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.roveridev.patches.shared.Constants.SHOPEE_BR
+import app.roveridev.patches.shopee.misc.settings.patchesMenuPatch
+import app.roveridev.patches.shopee.misc.settings.registerWithPatchesMenu
 import app.roveridev.patches.shared.callBeforeReturnVoid
 
 private const val EXTENSION_CLASS = "Lapp/roveridev/extension/shopee/navigation/FloatingNavigationBar;"
@@ -41,9 +43,11 @@ val floatingNavigationBarPatch = patch(
 ) {
     compatibleWith(SHOPEE_BR)
 
-    extendWith("extensions/shopee.mpe")
+    dependsOn(patchesMenuPatch)
 
     execute {
+        registerWithPatchesMenu(EXTENSION_CLASS)
+
         BOTTOM_BAR_CLASSES.forEach { classType ->
             bottomBarConstructorFingerprint(classType).method.callBeforeReturnVoid(
                 "invoke-static { p0 }, $EXTENSION_CLASS->apply(Landroid/view/View;)V",

@@ -10,6 +10,7 @@ import android.os.Looper;
 import android.util.Log;
 
 import app.roveridev.extension.shopee.network.ShopeeInterceptor;
+import app.roveridev.extension.shopee.settings.PatchSettings;
 
 /**
  * Stops usage tracking.
@@ -50,6 +51,9 @@ public final class Analytics {
 
     /** Called by the patch at the start of Application.attachBaseContext. */
     public static void disable(Context context) {
+        if (!PatchSettings.register(context, PatchSettings.ANALYTICS)) {
+            return;
+        }
         for (String host : TRACKING_HOSTS) {
             ShopeeInterceptor.block(host);
         }
